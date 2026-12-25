@@ -891,3 +891,5 @@ navToggle?.addEventListener('click', () => {
   navToggle.setAttribute('aria-expanded', String(open));
   primaryNav?.classList.toggle('is-open', open);
 });
+
+export { initTheme, nextTheme, resolveInitialTheme, safeFormFilename, parseSavedNotes };
