@@ -1,0 +1,49 @@
+name: Bug report
+description: Report something that is broken, mis-scored, or misleading
+title: "bug: "
+labels: bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include real personal, housing, benefits, health, or education data in a report.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open index.html
+        2. Choose a form or filter ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Firefox 128 / Safari 17 / Chrome 126
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Form examples
+        - Readiness scoring and linter
+        - Remediation reports and action packs
+        - Copy, download, or export
+        - Review notes and saved state
+        - Accessibility / keyboard / screen reader
+        - Styling / mobile layout / print
+        - Other
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra context
+      description: Screenshots, console errors, or the offending copy (with any personal data removed).

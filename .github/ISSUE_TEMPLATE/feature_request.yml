@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement to the accessible form patterns or review tools
+title: "feat: "
+labels: enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the user need, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should the tool do differently?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Form examples
+        - Validation and readiness checks
+        - Remediation reports / action packs
+        - Export formats
+        - Accessibility
+        - Guidance and sources
+        - Other
+  - type: input
+    id: source
+    attributes:
+      label: Official or specialist source
+      description: Link the public-interest source that supports a new accessibility, legal, or process statement.
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: Stays no-backend and local-only (no accounts, tracking, or APIs)
+          required: true

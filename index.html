@@ -1,10 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accessible Public Forms</title>
+  <title>Accessible Public Forms — GOV.UK-style form patterns for civic and advice services</title>
+  <meta name="description" content="Keyboard-friendly, screen-reader-ready public-service form patterns for councils, advice centres, universities, health services and civic tools. Browser-only: nothing you type leaves your device.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Accessible Public Forms">
+  <meta property="og:description" content="Reusable, accessible public-service form patterns with labels, hints, error summaries and exportable specs.">
+  <meta property="og:url" content="https://accessible-forms-two.vercel.app/">
+  <link rel="canonical" href="https://accessible-forms-two.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2311181d'/%3E%3Crect x='8' y='9' width='16' height='14' rx='2' fill='%23f8f5ee'/%3E%3Cpath d='M11 13h10M11 17h7' stroke='%2311181d' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Accessible Public Forms",
+    "url": "https://accessible-forms-two.vercel.app/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "inLanguage": "en-GB",
+    "description": "Accessible GOV.UK-style public-service form examples with readiness scoring, error summaries and exportable JSON form specs.",
+    "featureList": [
+      "Five realistic public-service form examples",
+      "Accessible error summary and field-level error wiring",
+      "Readiness scoring and remediation reports",
+      "JSON spec, implementation pack and local action pack export",
+      "Local-only review notes; no account, no server"
+    ],
+    "creator": {
+      "@type": "Organization",
+      "name": "Open Access UK",
+      "url": "https://github.com/tarunag10/accessible-forms"
+    },
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#tool">Skip to content</a>
@@ -26,7 +60,7 @@
           <a class="button secondary" href="https://github.com/tarunag10/accessible-forms">View GitHub</a>
         </div>
       </div>
-      <div class="product-panel" aria-label="Accessible forms product preview">
+      <div class="product-panel" role="img" aria-label="Accessible forms product preview">
         <div class="mini-window">
           <span>Housing repair request</span>
           <strong>Readiness score 92%</strong>
@@ -48,15 +82,33 @@
         <article class="card"><h3>Open implementation</h3><p>Export JSON form specs and keep the whole workflow browser-only.</p></article>
       </div>
     </section>
-    <section id="tool" class="form-list" aria-live="polite"><div id="form-filters" class="panel" aria-label="Form filters"></div><div id="forms"></div><div id="linter" class="linter" aria-live="polite" aria-label="Accessibility linter summary"></div></section><section id="guidance" class="footer-band"><h2>Form principles</h2><p>Use visible labels, clear errors, one question per field, keyboard-friendly controls, and no forced account creation. Complex fields need format hints, and grouped controls need fieldsets with legends.</p><h2>Current public guidance</h2><div id="current-guidance" class="cards" aria-label="Current public guidance sources"></div></section>
+    <section id="tool" class="form-list" tabindex="-1" aria-label="Form examples and filters">
+      <noscript><p class="panel">These form examples render with JavaScript. You can still read the patterns and guidance in the source of this page.</p></noscript>
+      <div id="form-filters" class="panel" role="group" aria-label="Form filters"></div>
+      <p id="forms-status" class="toast" role="status" aria-live="polite"></p>
+      <p id="action-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="forms"></div>
+      <div id="linter" class="linter" role="region" aria-label="Accessibility linter summary"></div>
+    </section>
+    <section id="guidance" class="footer-band">
+      <h2>Form principles</h2>
+      <p>Use visible labels, clear errors, one question per field, keyboard-friendly controls, and no forced account creation. Complex fields need format hints, and grouped controls need fieldsets with legends.</p>
+      <h2 id="guidance-sources">Current public guidance</h2>
+      <div id="current-guidance" class="cards" role="group" aria-labelledby="guidance-sources"></div>
+    </section>
+    <section id="contribute" class="footer-band">
+      <h2>Contribute and reuse</h2>
+      <p>Reuse the patterns with attribution, file an accessibility issue, or send a pull request. Start with <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>; the readiness checks and remediation reports are review support, not legal advice.</p>
+    </section>
   </main>
   <footer class="site-footer">
     <nav aria-label="Footer">
       <a href="index.html">Open Access UK</a>
       <a href="#tool">Tool</a>
+      <a href="ACCESSIBILITY.md">Accessibility statement</a>
       <a href="LICENSE">MIT License</a>
     </nav>
-    <p>Open-source, privacy-first, and local to your browser.</p>
+    <p>Open-source, privacy-first, and local to your browser. Form patterns and review outputs are not legal advice.</p>
   </footer>
   <script type="module" src="src/app.js"></script>
 </body>

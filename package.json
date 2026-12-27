@@ -1,14 +1,22 @@
 {
   "name": "accessible-forms",
   "version": "0.1.0",
+  "description": "Browser-only accessible public-service form examples with readiness scoring, error summaries and exportable specs.",
   "private": false,
   "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
-    "build": "node scripts/build-static.mjs && node scripts/check-static.mjs"
+    "lint": "node --check src/app.js && node --check src/forms.js && node --check src/theme.js && node --check scripts/build-static.mjs && node --check scripts/check-static.mjs && node --check evals/run-evals.mjs",
+    "check": "node scripts/check-static.mjs",
+    "eval": "node evals/run-evals.mjs",
+    "build": "node scripts/build-static.mjs && node scripts/check-static.mjs",
+    "verify": "npm test && npm run lint && npm run check && npm run eval && npm run build"
   },
   "devDependencies": {
     "jsdom": "^26.1.0"
-  },
-  "license": "MIT"
+  }
 }

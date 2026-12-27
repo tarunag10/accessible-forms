@@ -1,10 +1,13 @@
 const complexFieldTypes = new Set(['date', 'file', 'textarea', 'address', 'postcode', 'tel']);
 const groupedFieldTypes = new Set(['checkbox', 'radio']);
 
-export function validateFormSpec(spec) {
+export function validateFormSpec(spec = {}) {
   const issues = [];
+  const fields = Array.isArray(spec?.fields) ? spec.fields : [];
 
-  for (const field of spec.fields || []) {
+  if (!fields.length) issues.push('A form needs at least one field.');
+
+  for (const field of fields) {
     const name = field.id || 'unknown';
 
     if (!field.id) issues.push('Every field needs an id.');
@@ -76,19 +79,32 @@ export function assessFormReadiness(form) {
     passed: check.test(form)
   }));
   const passed = checklist.filter((item) => item.passed).length;
-  const score = Math.round((passed / checklist.length) * 100);
+  const issues = validation.issues;
+  // A form with no fields passes every "every field ..." check vacuously, so it
+  // must not be reported as fully ready.
+  const hasFields = (form.fields || []).length > 0;
+  const score = hasFields ? Math.round((passed / checklist.length) * 100) : 0;
 
   return {
     score,
     status: score === 100 ? 'Ready to reuse' : score >= 80 ? 'Nearly ready' : 'Needs review',
     checklist,
-    issues: validation.issues
+    issues
   };
 }
 
 function remediationItemsForField(field = {}) {
   const name = field.id || field.label || 'unknown field';
   const items = [];
+
+  if (!field.type) {
+    items.push({
+      severity: 'warning',
+      category: 'Controls',
+      action: `Give ${name} an explicit input type so browsers and assistive tech pick the right control.`,
+      evidence: 'The input type controls the on-screen keyboard, autofill and native validation hints.'
+    });
+  }
 
   if (!field.id || !field.label) {
     items.push({
@@ -239,13 +255,13 @@ export function safeFormFilename(title = 'form-spec') {
   return `${slug || 'form-spec'}.json`;
 }
 
-export function createFormExport(form) {
+export function createFormExport(form = {}) {
   const spec = {
     schemaVersion: 'open-access-uk.form.v1',
-    title: form.title,
-    description: form.description,
-    topic: form.topic,
-    complexity: form.complexity,
+    title: form.title || 'Form',
+    description: form.description || '',
+    topic: form.topic || 'general',
+    complexity: form.complexity || 'standard',
     fields: (form.fields || []).map((field) => ({ ...field }))
   };
 

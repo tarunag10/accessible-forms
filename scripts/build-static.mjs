@@ -13,9 +13,16 @@ const sharedRoot = resolve(root, '..', 'shared');
 // 1. Bundle mode (local dev with parent repo): shared/ is accessible, bundle everything.
 // 2. Verify mode (Vercel deploy of submodule): shared/ is not accessible, just verify
 //    the committed bundle has no broken shared references.
-const bundleMode = existsSync(sharedRoot);
-if (!bundleMode) {
+// Bundle only when the entry actually imports from shared/. A standalone clone
+// whose app.js uses local modules must never be overwritten by the bundler.
+const entryPath = resolve(root, 'src', 'app.js');
+const entryImportsShared =
+  existsSync(entryPath) && /from\s+['"](?:\.\.\/)+shared\//.test(readFileSync(entryPath, 'utf8'));
+const bundleMode = existsSync(sharedRoot) && entryImportsShared;
+if (!existsSync(sharedRoot)) {
   console.log('shared/ not accessible - running in verify-only mode');
+} else if (!entryImportsShared) {
+  console.log('src/app.js has no shared/ imports - running in verify-only mode');
 }
 
 function readShared(relativePath) {
@@ -269,8 +276,14 @@ if (bundleMode) {
 
   if (existsSync(jsFile)) {
     const js = readFileSync(jsFile, 'utf8');
-    if (/from\s+['"]\.\.\/\.\.\/shared/i.test(js)) {
-      console.error('ERROR: src/app.js has un-inlined ../../shared/... import');
+    const localImports = [...js.matchAll(/from\s+['"](\.[^'"]+)['"]/g)].map((m) => m[1]);
+    const sources = [js];
+    for (const specifier of localImports) {
+      const target = resolve(dirname(jsFile), specifier);
+      if (existsSync(target)) sources.push(readFileSync(target, 'utf8'));
+    }
+    if (sources.some((source) => /from\s+['"](?:\.\.\/)+shared\//i.test(source))) {
+      console.error('ERROR: src/app.js (or a local module it imports) has an un-inlined shared/ import');
       ok = false;
     } else {
       console.log('OK: src/app.js has no un-inlined shared imports');
