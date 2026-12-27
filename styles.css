@@ -1,5 +1,4 @@
 /* ===== styles.css ===== */
-/* ===== styles.css ===== */
 /* ===== ../shared/suite-skin.css ===== */
 /* Open Access UK suite cohesion layer.
    Imported by each mini-tool and inlined by its static build. */
@@ -224,41 +223,45 @@ textarea {
   .site-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand menu theme"
+      "nav nav nav";
+    align-items: center;
     gap: 8px;
     min-height: 0;
     padding: 10px 0;
   }
 
   .brand {
+    grid-area: brand;
     min-width: 0;
+    margin-right: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .site-header nav {
+    grid-area: nav;
     grid-column: 1 / -1;
     gap: 0;
     border-top: 1px solid var(--line);
     padding-top: 8px;
   }
+  .site-header nav.is-open {
+    display: flex;
+  }
+  .nav-toggle {
+    grid-area: menu;
+    padding: 0 var(--space-4);
+  }
+  #theme-toggle {
+    grid-area: theme;
+  }
 
   .site-header nav a {
     min-height: 44px;
     padding: 10px 0;
-  }
-
-  #theme-toggle {
-    width: 40px;
-    min-height: 38px;
-    padding: 0;
-    overflow: hidden;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, var(--ink) 0 6px, transparent 6.5px) center / 18px 18px no-repeat,
-      var(--surface);
-    color: transparent;
-    white-space: nowrap;
   }
 
   .hero {
@@ -322,8 +325,6 @@ textarea {
   }
 }
 
-/* ===== styles.css ===== */
-/* ===== styles.css ===== */
 /* ===== styles.css ===== */
 /* ===== ../shared/claude/tokens.css ===== */
 /* shared/claude/tokens.css — Claude design language, single source of truth. */
@@ -881,4 +882,245 @@ button {
 .linter ul {
   display: grid;
   gap: var(--space-2);
+}
+
+/* ===== accessible-forms: components + responsive header ===== */
+.field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.field label,
+.field-group legend {
+  margin: 0;
+}
+.hint {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+.error {
+  margin: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+.field-group {
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  border: 0;
+}
+.field-group legend {
+  padding: 0;
+  font-weight: 700;
+}
+.choices {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-height: 44px;
+  font-weight: 400;
+}
+.choice input,
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  min-height: 24px;
+  accent-color: var(--accent);
+}
+input[type='file'] {
+  padding: var(--space-3);
+  background: var(--paper);
+}
+.meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0 0 var(--space-4);
+  font-size: var(--step--1);
+}
+.meta-list > div {
+  display: flex;
+  gap: var(--space-2);
+}
+.meta-list dt {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+.meta-list dd {
+  margin: 0;
+}
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.card-header h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-2);
+}
+.export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.export-actions button {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-size: 0.85rem;
+}
+.review-notes label {
+  margin-top: var(--space-5);
+}
+.review-notes textarea {
+  min-height: 88px;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: end;
+}
+.filter-row > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.filter-row label {
+  margin-top: 0;
+}
+.error-summary {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+.error-summary h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-1);
+}
+.error-summary ul {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+.error-summary a {
+  color: var(--danger);
+  font-weight: 700;
+}
+.error-summary[hidden] {
+  display: none;
+}
+#tool:focus-visible,
+#tool:focus {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+.download-link,
+.clipboard-fallback {
+  position: fixed;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+details {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.linter ul {
+  padding-left: var(--space-5);
+}
+
+/* Mobile header: brand, menu and theme toggle share one row, nav below.
+   Declared last so it wins over the desktop flex header defined above. */
+@media (max-width: 880px) {
+  .site-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "brand menu theme"
+      "nav nav nav";
+  }
+  .nav-toggle {
+    display: inline-flex;
+    grid-area: menu;
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .site-header nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+  .site-header nav.is-open {
+    display: flex;
+  }
+  #theme-toggle {
+    grid-area: theme;
+    width: auto;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    font-size: 1.05rem;
+  }
+  #theme-toggle {
+    padding: 0 var(--space-2);
+    font-size: 0.78rem;
+  }
+  .nav-toggle {
+    padding: 0 var(--space-3);
+  }
+  .export-actions button {
+    width: 100%;
+  }
+}
+
+@media print {
+  .skip-link,
+  .error-summary,
+  .form-list > .panel,
+  #linter,
+  .export-actions,
+  .review-notes,
+  details,
+  .toast {
+    display: none !important;
+  }
+  .form-card {
+    border: 1px solid #999999;
+    padding: 0;
+  }
+  .form-card form {
+    break-inside: avoid;
+  }
+  @page {
+    margin: 18mm;
+  }
 }

@@ -1,5 +1,19 @@
-// <app>/src/theme.js
-import { THEME_STORAGE_KEY, resolveInitialTheme, nextTheme } from '../../shared/theme/index.mjs';
+// Theme handling for Accessible Public Forms.
+// Self-contained: the shared suite theme helpers are inlined here so a
+// standalone clone of this repository does not need a parent `shared/` tree.
+
+export const THEME_STORAGE_KEY = 'open-access-uk:theme';
+
+const VALID = new Set(['light', 'dark']);
+
+export function resolveInitialTheme({ stored, prefersDark } = {}) {
+  if (VALID.has(stored)) return stored;
+  return prefersDark ? 'dark' : 'light';
+}
+
+export function nextTheme(current) {
+  return current === 'dark' ? 'light' : 'dark';
+}
 
 function readStored() {
   try {
