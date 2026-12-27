@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "description": "Deterministic, offline form-spec and export contracts. No network or LLM calls.",
+  "cases": [
+    {
+      "name": "council-housing-repair-export",
+      "input": {
+        "title": "Council housing repair request",
+        "description": "For tenants reporting hazards, damp, heating failures, or essential repairs to a council or housing association.",
+        "topic": "housing",
+        "complexity": "standard",
+        "fields": [
+          {
+            "id": "repair-summary",
+            "label": "What needs repairing?",
+            "type": "textarea",
+            "required": true,
+            "hint": "Include the room, how long it has been happening, and whether it is getting worse.",
+            "error": "Describe the repair needed."
+          },
+          {
+            "id": "hazard-risk",
+            "label": "Is there an immediate health or safety risk?",
+            "type": "radio",
+            "fieldset": true,
+            "legend": "Immediate risk",
+            "required": true,
+            "error": "Choose whether there is an immediate risk.",
+            "options": ["Yes, urgent risk", "No immediate risk", "Not sure"]
+          },
+          {
+            "id": "access-notes",
+            "label": "Access notes for the repair team",
+            "type": "textarea",
+            "hint": "For example, step-free access, preferred visit times, interpreter needs, or communication format.",
+            "required": false
+          }
+        ]
+      },
+      "expectScore": 100,
+      "expectStatus": "Ready to reuse",
+      "expectValid": true,
+      "expectIssueCount": 0,
+      "expectFilename": "council-housing-repair-request.json",
+      "expectFieldIds": ["repair-summary", "hazard-risk", "access-notes"],
+      "exportContains": ["\"schemaVersion\": \"open-access-uk.form.v1\"", "\"title\": \"Council housing repair request\""],
+      "implementationContains": ["## Implementation QA", "WCAG 2.2 AA", "keyboard-only completion"],
+      "actionPackContains": ["## Before publishing", "## Local handoff", "## Review evidence", "Keyboard-only completion"]
+    },
+    {
+      "name": "benefits-evidence-upload-export",
+      "input": {
+        "title": "Benefits evidence upload",
+        "description": "A simple evidence hand-in pattern for benefit reviews, discretionary housing payments, or council tax support.",
+        "topic": "benefits",
+        "complexity": "standard",
+        "fields": [
+          {
+            "id": "claim-reference",
+            "label": "Claim or case reference",
+            "type": "text",
+            "required": true,
+            "error": "Enter the claim or case reference."
+          },
+          {
+            "id": "evidence-type",
+            "label": "What type of evidence are you sending?",
+            "type": "radio",
+            "fieldset": true,
+            "legend": "Evidence type",
+            "required": true,
+            "error": "Choose an evidence type.",
+            "options": ["Bank statement", "Rent proof", "Medical evidence", "Other supporting document"]
+          },
+          {
+            "id": "evidence-file",
+            "label": "Upload evidence",
+            "type": "file",
+            "required": true,
+            "hint": "Accepted formats: PDF, JPG, PNG, or DOCX. Maximum 10 MB per file.",
+            "error": "Upload at least one evidence file."
+          }
+        ]
+      },
+      "expectScore": 100,
+      "expectStatus": "Ready to reuse",
+      "expectValid": true,
+      "expectIssueCount": 0,
+      "expectFilename": "benefits-evidence-upload.json",
+      "expectFieldIds": ["claim-reference", "evidence-type", "evidence-file"],
+      "exportContains": ["\"topic\": \"benefits\"", "\"evidence-file\""],
+      "implementationContains": ["## JSON form spec", "Current source notes"],
+      "actionPackContains": ["Local handoff", "Service owner"]
+    },
+    {
+      "name": "social-care-callback-checklist",
+      "input": {
+        "title": "Social care callback request",
+        "description": "A low-friction callback form for people who need help from adult social care, a carer team, or an advice worker.",
+        "topic": "social-care",
+        "complexity": "complex",
+        "fields": [
+          {
+            "id": "caller-name",
+            "label": "Your name",
+            "type": "text",
+            "required": true,
+            "error": "Enter your name."
+          },
+          {
+            "id": "callback-number",
+            "label": "Phone number for the callback",
+            "type": "tel",
+            "required": true,
+            "hint": "Include the full number. Say in the notes if voicemail is not safe.",
+            "error": "Enter a phone number."
+          },
+          {
+            "id": "best-time",
+            "label": "Best time to call",
+            "type": "checkbox",
+            "fieldset": true,
+            "legend": "Callback time",
+            "required": true,
+            "error": "Choose at least one callback time.",
+            "options": ["Morning", "Afternoon", "Evening", "Any time"]
+          }
+        ]
+      },
+      "expectScore": 100,
+      "expectStatus": "Ready to reuse",
+      "expectValid": true,
+      "expectIssueCount": 0,
+      "expectFilename": "social-care-callback-request.json",
+      "expectFieldIds": ["caller-name", "callback-number", "best-time"],
+      "exportContains": ["\"best-time\""],
+      "implementationContains": ["## Remediation report"],
+      "actionPackContains": ["## Review evidence"]
+    },
+    {
+      "name": "incomplete-required-error-form",
+      "input": {
+        "title": "Incomplete evidence form",
+        "description": "A deliberately incomplete evidence hand-in form.",
+        "topic": "benefits",
+        "complexity": "standard",
+        "fields": [
+          { "id": "case-ref", "label": "Case reference", "type": "text", "required": true },
+          { "id": "evidence", "label": "Upload evidence", "type": "file", "required": true, "error": "Upload evidence." }
+        ]
+      },
+      "expectScore": 60,
+      "expectStatus": "Needs review",
+      "expectValid": false,
+      "expectIssueCount": 2,
+      "expectFilename": "incomplete-evidence-form.json",
+      "expectFieldIds": ["case-ref", "evidence"],
+      "issueContains": ["case-ref needs error text", "evidence needs hint text"],
+      "implementationContains": ["Add clear error text", "Add hint text"],
+      "actionPackContains": ["Before publishing", "Add clear error text"]
+    },
+    {
+      "name": "grouped-controls-missing-fieldset",
+      "input": {
+        "title": "Contact preference",
+        "description": "Lets a resident choose how the service contacts them.",
+        "topic": "social-care",
+        "complexity": "standard",
+        "fields": [
+          { "id": "contact", "label": "Contact preference", "type": "radio", "required": true, "error": "Choose a contact preference." }
+        ]
+      },
+      "expectScore": 80,
+      "expectStatus": "Nearly ready",
+      "expectValid": false,
+      "expectIssueCount": 1,
+      "expectFilename": "contact-preference.json",
+      "expectFieldIds": ["contact"],
+      "issueContains": ["contact needs fieldset and legend text for grouped controls"],
+      "implementationContains": ["Wrap contact in a fieldset with a descriptive legend"],
+      "actionPackContains": ["Nearly ready"]
+    },
+    {
+      "name": "empty-form-is-not-ready",
+      "input": {
+        "title": "Empty shell",
+        "description": "A form with no fields must never score as ready to reuse.",
+        "topic": "housing",
+        "complexity": "standard",
+        "fields": []
+      },
+      "expectScore": 0,
+      "expectStatus": "Needs review",
+      "expectValid": false,
+      "expectIssueCount": 1,
+      "expectFilename": "empty-shell.json",
+      "expectFieldIds": [],
+      "issueContains": ["A form needs at least one field."],
+      "implementationContains": ["Needs review"],
+      "actionPackContains": ["Empty shell"]
+    },
+    {
+      "name": "untitled-form-falls-back-safely",
+      "input": {
+        "fields": [{ "id": "notes", "label": "Notes", "type": "textarea", "hint": "Anything else we should know." }]
+      },
+      "expectScore": 80,
+      "expectStatus": "Nearly ready",
+      "expectValid": true,
+      "expectIssueCount": 0,
+      "expectFilename": "form-spec.json",
+      "expectFieldIds": ["notes"],
+      "implementationContains": ["Add a plain-English title and description", "Form implementation pack"],
+      "actionPackContains": ["Form local action pack"]
+    }
+  ]
+}

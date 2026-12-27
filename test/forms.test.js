@@ -196,3 +196,52 @@ test('exposes current form accessibility guidance sources', () => {
   assert.ok(currentGuidance.some((item) => item.title.includes('Errors')));
   assert.ok(currentGuidance.every((item) => item.url.startsWith('https://')));
 });
+
+test('an empty form is invalid and never scores as ready to reuse', () => {
+  const validation = validateFormSpec({ fields: [] });
+  assert.equal(validation.valid, false);
+  assert.ok(validation.issues.includes('A form needs at least one field.'));
+
+  const readiness = assessFormReadiness({ title: 'Shell', description: 'No fields yet.', fields: [] });
+  assert.equal(readiness.score, 0);
+  assert.equal(readiness.status, 'Needs review');
+
+  assert.equal(validateFormSpec().valid, false);
+  assert.equal(validateFormSpec(null).valid, false);
+});
+
+test('a field without an explicit type is flagged in remediation and validation-ready exports use defaults', () => {
+  const form = {
+    title: 'Untyped field form',
+    description: 'Checks the type warning.',
+    fields: [{ id: 'notes', label: 'Notes', type: '', required: false }]
+  };
+  const report = createRemediationReport(form);
+  assert.ok(report.groups[0].items.some((item) => item.action.includes('explicit input type')));
+
+  const fallback = createFormExport({ fields: [{ id: 'x', label: 'X', type: 'text' }] });
+  assert.equal(fallback.filename, 'form-spec.json');
+  assert.equal(fallback.spec.title, 'Form');
+  assert.equal(fallback.spec.description, '');
+  assert.equal(fallback.spec.topic, 'general');
+  assert.equal(fallback.spec.complexity, 'standard');
+  assert.deepEqual(JSON.parse(fallback.json), fallback.spec);
+});
+
+test('every shipped example is fully ready and exports deterministically', () => {
+  for (const form of exampleForms) {
+    const readiness = assessFormReadiness(form);
+    assert.equal(readiness.score, 100, `${form.title} should be ready`);
+    assert.deepEqual(readiness.issues, [], `${form.title} should have no issues`);
+    const first = createFormExport(form);
+    const second = createFormExport(form);
+    assert.equal(first.json, second.json);
+    assert.deepEqual(first.spec.fields, form.fields);
+  }
+});
+
+test('the all-filters sentinel matches unfiltered results', () => {
+  assert.equal(filterForms(exampleForms, { topic: 'all', complexity: 'all' }).length, 5);
+  assert.equal(filterForms(exampleForms).length, 5);
+  assert.equal(filterForms(exampleForms, { topic: 'nope' }).length, 0);
+});
